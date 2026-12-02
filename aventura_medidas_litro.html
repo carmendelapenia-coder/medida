@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La aventura de las medidas: litro, medio litro y cuarto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          bosque: '#355846', hoja: '#71866a', crema: '#f5efdf',
+          papel: '#fffaf0', tierra: '#a66f45', madera: '#76533b',
+          tinta: '#34443a', salvia: '#dce5d5'
+        },
+        fontFamily: { display: ['Georgia', 'serif'], body: ['Trebuchet MS', 'sans-serif'] }
+      }}
+    };
+  </script>
+  <style>
+    body {
+      background-color: #eee7d6;
+      background-image: radial-gradient(#c9bea8 0.7px, transparent 0.7px);
+      background-size: 13px 13px;
+      color: #34443a;
+      font-family: 'Trebuchet MS', sans-serif;
+    }
+    .paper {
+      background: #fffaf0;
+      border: 2px solid #d8cbb2;
+      box-shadow: 0 5px 0 #d5c7ad, 0 12px 25px rgba(67,54,35,.08);
+    }
+    .wood {
+      background: linear-gradient(135deg,#896344,#6e4b34);
+      border: 2px solid #5b3e2d;
+      box-shadow: inset 0 1px rgba(255,255,255,.2), 0 4px 0 #503827;
+    }
+    .choice {
+      transition: transform .15s, background .15s, border-color .15s;
+      border: 2px solid #c9b99b;
+      background: #fffdf7;
+    }
+    .choice:hover { transform: translateY(-2px); border-color: #71866a; background: #edf3e8; }
+    .choice:disabled { cursor: default; opacity: .8; transform: none; }
+    .choice.correct { background:#e2efdc; border-color:#4f8053; color:#285333; }
+    .choice.wrong { background:#f8e3d9; border-color:#b86c50; color:#813e2d; }
+    .tab.active { background:#355846; color:white; box-shadow:0 3px 0 #243e30; }
+    .jar { filter: drop-shadow(0 5px 3px rgba(50,40,25,.15)); }
+    .hidden-panel { display:none; }
+    .progress-fill { transition: width .3s ease; }
+    button:focus-visible { outline: 3px solid #c28b4d; outline-offset: 3px; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="px-4 pt-7 pb-5 text-center">
+    <div class="mx-auto max-w-5xl">
+      <div class="inline-flex items-center gap-2 rounded-full bg-[#e1e8d9] px-4 py-1 text-sm font-bold tracking-wide text-bosque">
+        <span>✿</span> PEQUEÑOS EXPLORADORES <span>✿</span>
+      </div>
+      <h1 class="mt-3 font-display text-4xl font-bold text-bosque sm:text-5xl">La aventura de las medidas</h1>
+      <p class="mt-2 text-lg text-madera">Descubre el litro, el medio litro y el cuarto de litro</p>
+      <div class="mx-auto mt-4 flex max-w-xl justify-center gap-2 text-2xl" aria-hidden="true">🌿 🫙 🍃</div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 pb-12">
+    <nav class="mb-6 flex flex-wrap justify-center gap-2" aria-label="Actividades">
+      <button class="tab active rounded-xl px-4 py-3 font-bold" data-tab="explora">🌱 Aprende</button>
+      <button class="tab rounded-xl bg-[#e4dac6] px-4 py-3 font-bold text-madera" data-tab="practica">🧺 Practica</button>
+      <button class="tab rounded-xl bg-[#e4dac6] px-4 py-3 font-bold text-madera" data-tab="quiz">🏅 Quiz</button>
+    </nav>
+
+    <section id="explora" class="panel space-y-5">
+      <div class="paper rounded-3xl p-5 sm:p-7">
+        <h2 class="font-display text-2xl font-bold text-bosque">¡Vamos a medir!</h2>
+        <p class="mt-2 leading-relaxed">El <strong>litro (L)</strong> sirve para medir líquidos, como el agua, la leche o el zumo. Podemos repartir un litro en partes iguales.</p>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          <article class="rounded-2xl bg-[#edf1e6] p-4 text-center">
+            <div class="jar mx-auto h-36 w-28">
+              <svg viewBox="0 0 120 160" role="img" aria-label="Recipiente lleno de un litro" class="h-full w-full">
+                <path d="M37 9h46v12l8 9v112q0 9-10 9H39q-10 0-10-9V30l8-9z" fill="#fffdf7" stroke="#71866a" stroke-width="4"/>
+                <path d="M33 48h54v94q0 4-6 4H39q-6 0-6-5z" fill="#8fc5cf" opacity=".9"/>
+                <path d="M33 48q13-5 27 0t27 0" fill="none" stroke="#4b9eae" stroke-width="3"/>
+                <path d="M40 25h40M40 36h40" stroke="#71866a" stroke-width="2" opacity=".6"/>
+                <text x="60" y="103" font-size="17" font-weight="bold" text-anchor="middle" fill="#245d69">1 L</text>
+              </svg>
+            </div>
+            <h3 class="mt-2 text-xl font-bold text-bosque">Un litro</h3>
+            <p class="text-sm">1 L</p>
+          </article>
+          <article class="rounded-2xl bg-[#edf1e6] p-4 text-center">
+            <div class="jar mx-auto h-36 w-28">
+              <svg viewBox="0 0 120 160" role="img" aria-label="Recipiente lleno hasta la mitad, medio litro" class="h-full w-full">
+                <path d="M37 9h46v12l8 9v112q0 9-10 9H39q-10 0-10-9V30l8-9z" fill="#fffdf7" stroke="#71866a" stroke-width="4"/>
+                <path d="M33 91h54v51q0 4-6 4H39q-6 0-6-5z" fill="#8fc5cf" opacity=".95"/>
+                <path d="M33 91q13-5 27 0t27 0" fill="none" stroke="#4b9eae" stroke-width="3"/>
+                <path d="M40 25h40M40 36h40" stroke="#71866a" stroke-width="2" opacity=".6"/>
+                <text x="60" y="124" font-size="15" font-weight="bold" text-anchor="middle" fill="#245d69">½ L</text>
+              </svg>
+            </div>
+            <h3 class="mt-2 text-xl font-bold text-bosque">Medio litro</h3>
+            <p class="text-sm">½ L = 2 medios hacen 1 L</p>
+          </article>
+          <article class="rounded-2xl bg-[#edf1e6] p-4 text-center">
+            <div class="jar mx-auto h-36 w-28">
+              <svg viewBox="0 0 120 160" role="img" aria-label="Recipiente lleno hasta un cuarto, un cuarto de litro" class="h-full w-full">
+                <path d="M37 9h46v12l8 9v112q0 9-10 9H39q-10 0-10-9V30l8-9z" fill="#fffdf7" stroke="#71866a" stroke-width="4"/>
+                <path d="M33 112h54v30q0 4-6 4H39q-6 0-6-5z" fill="#8fc5cf" opacity=".95"/>
+                <path d="M33 112q13-5 27 0t27 0" fill="none" stroke="#4b9eae" stroke-width="3"/>
+                <path d="M40 25h40M40 36h40" stroke="#71866a" stroke-width="2" opacity=".6"/>
+                <text x="60" y="135" font-size="13" font-weight="bold" text-anchor="middle" fill="#245d69">¼ L</text>
+              </svg>
+            </div>
+            <h3 class="mt-2 text-xl font-bold text-bosque">Un cuarto de litro</h3>
+            <p class="text-sm">¼ L = 4 cuartos hacen 1 L</p>
+          </article>
+        </div>
+      </div>
+      <div class="paper rounded-3xl p-5 sm:p-7">
+        <h2 class="font-display text-2xl font-bold text-bosque">El truco de las partes</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-[#d8cbb2] p-4">
+            <p class="font-bold">1 litro es igual a 2 medios litros</p>
+            <div class="mt-3 flex items-center justify-center gap-2">
+              <span class="rounded-lg bg-[#d9eaf0] px-4 py-3 text-xl font-bold text-[#326879]">½ L</span>
+              <span class="text-2xl">+</span>
+              <span class="rounded-lg bg-[#d9eaf0] px-4 py-3 text-xl font-bold text-[#326879]">½ L</span>
+              <span class="text-2xl">=</span><span class="font-bold text-bosque">1 L</span>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[#d8cbb2] p-4">
+            <p class="font-bold">1 litro es igual a 4 cuartos</p>
+            <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+              <span class="rounded-lg bg-[#f2e3c9] px-3 py-2 font-bold">¼ L</span><span class="rounded-lg bg-[#f2e3c9] px-3 py-2 font-bold">¼ L</span><span class="rounded-lg bg-[#f2e3c9] px-3 py-2 font-bold">¼ L</span><span class="rounded-lg bg-[#f2e3c9] px-3 py-2 font-bold">¼ L</span>
+              <span class="font-bold text-bosque">= 1 L</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="practica" class="panel hidden-panel">
+      <div class="paper rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div><p class="text-sm font-bold uppercase tracking-wider text-hoja">Reto de los recipientes</p><h2 class="font-display text-2xl font-bold text-bosque">¿Qué capacidad tienen?</h2></div>
+          <span id="practice-count" class="rounded-full bg-salvia px-3 py-1 text-sm font-bold text-bosque">Reto 1 de 6</span>
+        </div>
+        <p class="mt-3">Observa los recipientes y elige la respuesta correcta.</p>
+        <div id="practice-question" class="mt-5 rounded-2xl bg-[#f1eadb] p-5 text-center"></div>
+        <div id="practice-options" class="mt-4 grid gap-3 sm:grid-cols-3"></div>
+        <div id="practice-feedback" class="mt-4 min-h-8 text-center font-bold" aria-live="polite"></div>
+        <div class="mt-3 flex justify-center">
+          <button id="next-practice" class="wood rounded-xl px-6 py-3 font-bold text-white" disabled>Siguiente reto</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="panel hidden-panel">
+      <div class="paper rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div><p class="text-sm font-bold uppercase tracking-wider text-hoja">Gran desafío</p><h2 class="font-display text-2xl font-bold text-bosque">El quiz de las medidas</h2></div>
+          <div class="rounded-xl bg-[#edf1e6] px-4 py-2 text-center"><div class="text-xs font-bold uppercase text-hoja">Puntos</div><div id="score" class="text-2xl font-bold text-bosque">0</div></div>
+        </div>
+        <div id="quiz-start" class="py-8 text-center">
+          <div class="mb-3 text-5xl">🏅</div>
+          <p class="mx-auto max-w-lg">Responde 18 preguntas sobre litros, medios litros y cuartos de litro. ¡Cada respuesta correcta suma un punto!</p>
+          <button id="start-quiz" class="wood mt-5 rounded-xl px-7 py-3 font-bold text-white">Empezar el quiz</button>
+        </div>
+        <div id="quiz-game" class="hidden">
+          <div class="mt-5 flex items-center justify-between text-sm font-bold"><span id="quiz-progress-label">Pregunta 1 de 18</span><span id="quiz-progress-points">0 puntos</span></div>
+          <div class="mt-2 h-3 overflow-hidden rounded-full bg-[#e7dfce]"><div id="quiz-progress" class="progress-fill h-full rounded-full bg-hoja" style="width:0%"></div></div>
+          <div id="quiz-question" class="mt-6 rounded-2xl bg-[#f1eadb] p-5 text-center text-lg font-bold"></div>
+          <div id="quiz-options" class="mt-4 grid gap-3"></div>
+          <div id="quiz-feedback" class="mt-4 min-h-8 text-center font-bold" aria-live="polite"></div>
+          <div class="mt-3 flex justify-center"><button id="next-quiz" class="wood rounded-xl px-6 py-3 font-bold text-white" disabled>Siguiente pregunta</button></div>
+        </div>
+        <div id="quiz-end" class="hidden py-8 text-center">
+          <div class="text-5xl">🌟</div>
+          <h3 class="mt-3 font-display text-3xl font-bold text-bosque">¡Quiz terminado!</h3>
+          <p id="final-score" class="mt-3 text-xl font-bold"></p>
+          <p id="final-message" class="mt-2"></p>
+          <button id="retry-quiz" class="wood mt-5 rounded-xl px-7 py-3 font-bold text-white">Volver a jugar</button>
+        </div>
+      </div>
+    </section>
+    <footer class="mt-7 text-center text-sm text-madera">Hecho para aprender jugando · Cada gota cuenta</footer>
+  </main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const jar = (label, fill, color='#8fc5cf') => `
+  <div class="inline-flex flex-col items-center">
+    <svg viewBox="0 0 100 130" class="jar h-32 w-24" role="img" aria-label="${label}">
+      <path d="M32 7h36v10l7 8v92q0 7-8 7H33q-8 0-8-7V25l7-8z" fill="#fffdf7" stroke="#71866a" stroke-width="3.5"/>
+      <path d="M28 ${130-fill*100}h44v${fill*100-8}q0 4-7 4H35q-7 0-7-4z" fill="${color}"/>
+      <path d="M28 ${130-fill*100}q11-4 22 0t22 0" fill="none" stroke="#4b9eae" stroke-width="2.5"/>
+      <path d="M35 21h30" stroke="#71866a" stroke-width="2" opacity=".5"/>
+    </svg>
+    <span class="mt-1 font-bold text-bosque">${label}</span>
+  </div>`;
+const practice = [
+ {title:'¿Qué capacidad tiene este recipiente?',items:[['1 L',1]],options:['1 litro','Medio litro','Un cuarto de litro'],answer:'1 litro',why:'El recipiente está lleno hasta arriba: contiene 1 litro.'},
+ {title:'Dos recipientes como estos, ¿cuánto suman?',items:[['½ L',.5],['½ L',.5]],options:['Medio litro','1 litro','2 litros'],answer:'1 litro',why:'Medio litro + medio litro = 1 litro.'},
+ {title:'¿Qué capacidad tiene cada recipiente?',items:[['¼ L',.25],['¼ L',.25],['¼ L',.25]],options:['1 litro','Medio litro','Un cuarto de litro'],answer:'Un cuarto de litro',why:'Cada recipiente representa un cuarto de litro.'},
+ {title:'¿Cuántos cuartos de litro forman un litro?',items:[['¼ L',.25],['¼ L',.25],['¼ L',.25],['¼ L',.25]],options:['2 cuartos','3 cuartos','4 cuartos'],answer:'4 cuartos',why:'Cuatro cuartos iguales completan un litro.'},
+ {title:'¿Qué cantidad hay en total?',items:[['1 L',1],['½ L',.5]],options:['1 litro y medio','2 litros','Medio litro'],answer:'1 litro y medio',why:'1 litro + medio litro = 1 litro y medio.'},
+ {title:'¿Qué es más: medio litro o un cuarto de litro?',items:[['½ L',.5],['¼ L',.25]],options:['Medio litro','Un cuarto de litro','Son iguales'],answer:'Medio litro',why:'Dos cuartos forman medio litro, por eso medio litro es mayor.'}
+];
+let pIndex=0;
+function renderPractice(){
+ const q=practice[pIndex]; $('practice-count').textContent=`Reto ${pIndex+1} de ${practice.length}`;
+ $('practice-question').innerHTML=`<p class="mb-4 font-bold text-bosque">${q.title}</p><div class="flex flex-wrap items-end justify-center gap-3">${q.items.map(i=>jar(i[0],i[1])).join('')}</div>`;
+ $('practice-options').innerHTML=q.options.map(o=>`<button class="choice rounded-xl p-4 font-bold" data-answer="${o}">${o}</button>`).join('');
+ $('practice-feedback').textContent=''; $('next-practice').disabled=true;
+ $('next-practice').textContent=pIndex===practice.length-1?'Volver a empezar':'Siguiente reto';
+ document.querySelectorAll('#practice-options button').forEach(b=>b.addEventListener('click',()=>{
+   document.querySelectorAll('#practice-options button').forEach(x=>{x.disabled=true;if(x.dataset.answer===q.answer)x.classList.add('correct')});
+   if(b.dataset.answer===q.answer){$('practice-feedback').textContent='¡Muy bien! '+q.why;}
+   else {$('practice-feedback').textContent='¡Buen intento! '+q.why;b.classList.add('wrong');}
+   $('next-practice').disabled=false;
+ }));
+}
+$('next-practice').addEventListener('click',()=>{pIndex=(pIndex+1)%practice.length;renderPractice()});
+renderPractice();
+
+const questions = [
+ {q:'¿Con qué unidad medimos la cantidad de agua de una botella?',o:['Litro','Metro','Kilogramo'],a:'Litro',e:'El litro mide la capacidad de los recipientes.'},
+ {q:'¿Cuántos medios litros forman un litro?',o:['1','2','4'],a:'2',e:'Dos medios litros hacen un litro.'},
+ {q:'¿Cuántos cuartos de litro forman un litro?',o:['2','3','4'],a:'4',e:'Cuatro cuartos de litro hacen un litro.'},
+ {q:'¿Qué es la mitad de un litro?',o:['Un cuarto','Medio litro','Dos litros'],a:'Medio litro',e:'La mitad de un litro es medio litro.'},
+ {q:'¿Qué es la cuarta parte de un litro?',o:['Un cuarto de litro','Medio litro','Un litro'],a:'Un cuarto de litro',e:'La cuarta parte se llama un cuarto de litro.'},
+ {q:'Una botella tiene 1 litro. Si bebes medio litro, ¿cuánto queda?',o:['Un cuarto','Medio litro','1 litro'],a:'Medio litro',e:'Si quitas medio litro de un litro, queda medio litro.'},
+ {q:'¿Qué cantidad es mayor?',o:['¼ L','½ L','Son iguales'],a:'½ L',e:'Medio litro equivale a dos cuartos.'},
+ {q:'Dos cuartos de litro son...',o:['Un litro','Medio litro','Un cuarto'],a:'Medio litro',e:'Dos cuartos forman la mitad de un litro.'},
+ {q:'Tres cuartos de litro son...',o:['Más que medio litro','Menos que medio litro','Un litro entero'],a:'Más que medio litro',e:'Tres cuartos son más que dos cuartos.'},
+ {q:'Una jarra contiene 1 litro y añadimos otro litro. ¿Cuánto hay?',o:['Medio litro','1 litro','2 litros'],a:'2 litros',e:'Un litro más otro litro son dos litros.'},
+ {q:'¿Qué dos recipientes suman 1 litro?',o:['Dos de ½ L','Dos de ¼ L','Uno de ¼ L'],a:'Dos de ½ L',e:'Medio litro más medio litro hacen un litro.'},
+ {q:'¿Cuántos cuartos faltan para completar 1 litro si tenemos ¼ L?',o:['1','2','3'],a:'3',e:'Un cuarto más tres cuartos completan el litro.'},
+ {q:'¿Cuánto suman ½ L + ¼ L?',o:['¼ L','¾ L','1 L'],a:'¾ L',e:'Medio litro son dos cuartos. Dos cuartos más uno son tres cuartos.'},
+ {q:'¿Cuál de estas cantidades equivale a 1 litro?',o:['4 × ¼ L','2 × ¼ L','1 × ¼ L'],a:'4 × ¼ L',e:'Cuatro cuartos iguales completan un litro.'},
+ {q:'Una botella de zumo tiene ½ litro. ¿Cuatro botellas iguales contienen...?',o:['1 litro','2 litros','4 litros'],a:'2 litros',e:'Cuatro medios litros son dos litros.'},
+ {q:'¿Qué recipiente tiene menos capacidad?',o:['1 L','½ L','¼ L'],a:'¼ L',e:'Un cuarto es menos que medio litro y que un litro.'},
+ {q:'Si repartimos 1 litro en cuatro vasos iguales, cada vaso recibe...',o:['½ L','¼ L','1 L'],a:'¼ L',e:'Un litro repartido en cuatro partes iguales da un cuarto por vaso.'},
+ {q:'¿Cuánto falta a ½ L para llegar a 1 L?',o:['¼ L','½ L','1 L'],a:'½ L',e:'De medio litro a un litro falta otro medio litro.'}
+];
+let quizOrder=[], qIndex=0, score=0, answered=false;
+function startQuiz(){
+ quizOrder=[...questions];qIndex=0;score=0;answered=false;
+ $('score').textContent='0';$('quiz-start').classList.add('hidden');$('quiz-end').classList.add('hidden');$('quiz-game').classList.remove('hidden');renderQuiz();
+}
+function renderQuiz(){
+ const q=quizOrder[qIndex];answered=false;
+ $('quiz-progress-label').textContent=`Pregunta ${qIndex+1} de ${quizOrder.length}`;
+ $('quiz-progress-points').textContent=`${score} puntos`;
+ $('quiz-progress').style.width=`${qIndex/quizOrder.length*100}%`;
+ $('quiz-question').textContent=q.q;
+ $('quiz-options').innerHTML=q.o.map(o=>`<button class="choice rounded-xl p-4 text-left font-bold" data-answer="${o}">${o}</button>`).join('');
+ $('quiz-feedback').textContent='';$('next-quiz').disabled=true;
+ $('next-quiz').textContent=qIndex===quizOrder.length-1?'Ver resultado':'Siguiente pregunta';
+ document.querySelectorAll('#quiz-options button').forEach(b=>b.addEventListener('click',()=>{
+  if(answered)return;answered=true;
+  const good=b.dataset.answer===q.a;
+  if(good){score++;$('score').textContent=score;}
+  document.querySelectorAll('#quiz-options button').forEach(x=>{x.disabled=true;if(x.dataset.answer===q.a)x.classList.add('correct')});
+  if(!good)b.classList.add('wrong');
+  $('quiz-feedback').textContent=(good?'¡Respuesta correcta! ':'¡Sigue aprendiendo! ')+q.e;
+  $('quiz-progress-points').textContent=`${score} puntos`;$('next-quiz').disabled=false;
+ }));
+}
+function endQuiz(){
+ $('quiz-game').classList.add('hidden');$('quiz-end').classList.remove('hidden');
+ $('quiz-progress').style.width='100%';
+ $('final-score').textContent=`Has conseguido ${score} de ${quizOrder.length} puntos.`;
+ $('final-message').textContent=score>=16?'¡Excelente trabajo, explorador o exploradora!':score>=11?'¡Muy bien! Ya conoces muchas medidas.':score>=6?'Buen esfuerzo. Vuelve a practicar y lo conseguirás.':'¡Sigue practicando! Cada intento te ayuda a aprender.';
+}
+$('start-quiz').addEventListener('click',startQuiz);
+$('retry-quiz').addEventListener('click',startQuiz);
+$('next-quiz').addEventListener('click',()=>{if(qIndex<quizOrder.length-1){qIndex++;renderQuiz();}else endQuiz();});
+
+document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.classList.add('bg-[#e4dac6]','text-madera')});
+ tab.classList.add('active');tab.classList.remove('bg-[#e4dac6]','text-madera');
+ document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden-panel'));
+ $(tab.dataset.tab).classList.remove('hidden-panel');
+}));
+</script>
+</body>
+</html>
